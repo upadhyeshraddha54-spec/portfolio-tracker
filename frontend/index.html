@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Portfolio Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LOGIN SECTION -->
+
+<div id="loginSection" class="container">
+
+    <h1 class="main-title">
+        Investment Portfolio Tracker
+    </h1>
+
+    <div class="card login-card">
+
+        <h2>Login</h2>
+
+        <label>Email Address</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email">
+
+        <label>Password</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter your password">
+
+        
+        
+
+        <button onclick="login()">
+            Login
+        </button>
+
+        <p style="margin-top:15px;">
+            Don't have an account?
+        </p>
+
+        <button onclick="showRegister()">
+            Register
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- REGISTER SECTION -->
+
+<div
+    id="registerSection"
+    class="container"
+    style="display:none;">
+
+    <h1 class="main-title">
+        Create Account
+    </h1>
+
+    <div class="card login-card">
+
+        <h2>Register</h2>
+
+        <label>Full Name</label>
+        <input
+            type="text"
+            id="register_name"
+            placeholder="Enter your name">
+
+        <label>Email</label>
+        <input
+            type="email"
+            id="register_email"
+            placeholder="Enter your email">
+
+        <label>Password</label>
+        <input
+            type="password"
+            id="register_password"
+            placeholder="Enter password">
+
+        <label>Register As</label>
+        <select id="register_role">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+        </select>
+
+        <button onclick="registerUser()">
+            Register
+        </button>
+
+        <p style="margin-top:15px;">
+            Already have an account?
+        </p>
+
+        <button onclick="showLogin()">
+            Back To Login
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- USER DASHBOARD -->
+
+<div
+    id="dashboardSection"
+    style="display:none;">
+
+    <header class="navbar">
+
+        <h2>Portfolio Dashboard</h2>
+
+        <button
+            class="logout-btn"
+            onclick="logout()">
+            Logout
+        </button>
+
+    </header>
+
+    <div class="container">
+
+        <div class="card stats-card">
+
+            <h3>Total Portfolio Value</h3>
+
+            <h2 id="portfolioValue">
+                ₹0.00
+            </h2>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Add New Investment</h3>
+
+            <label>Asset Name</label>
+            <input
+                type="text"
+                id="asset_name"
+                placeholder="Apple">
+
+            <label>Asset Category</label>
+            <input
+                type="text"
+                id="asset_type"
+                placeholder="Stock, Crypto, ETF">
+
+            <label>Units Purchased</label>
+            <input
+                type="number"
+                id="quantity">
+
+            <label>Purchase Price Per Unit</label>
+            <input
+                type="number"
+                id="buy_price">
+
+            <button onclick="addInvestment()">
+                Add Investment
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <div class="flex-row">
+
+                <h3>My Investments</h3>
+
+                <button onclick="loadInvestments()">
+                    Refresh
+                </button>
+
+            </div>
+
+            <ul id="investmentList"></ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ADMIN DASHBOARD -->
+
+<div
+    id="adminDashboardSection"
+    style="display:none;">
+
+    <header class="navbar">
+
+        <h2>Admin Dashboard</h2>
+
+        <button
+            class="logout-btn"
+            onclick="logout()">
+            Logout
+        </button>
+
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>Platform Statistics</h2>
+
+            <p>
+                Total Accounts:
+                <span id="totalAccounts">0</span>
+            </p>
+
+            <p>
+                Total Users:
+                <span id="totalUsers">0</span>
+            </p>
+
+            <p>
+                Total Admins:
+                <span id="totalAdmins">0</span>
+            </p>
+
+            <p>
+                Total Investments:
+                <span id="totalInvestments">0</span>
+            </p>
+
+            <button onclick="loadAdminStats()">
+                Refresh Stats
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <h2>All Users</h2>
+
+            <button onclick="loadUsers()">
+                Load Users
+            </button>
+
+            <ul id="userList"></ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+```
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+```
+<header class="navbar">
+    <h2>Admin Dashboard</h2>
+
+    <button
+        class="logout-btn"
+        onclick="logout()">
+        Logout
+    </button>
+</header>
+
+<div class="container">
+
+    <!-- STATS -->
+
+    <div class="card">
+
+        <h3>Platform Statistics</h3>
+
+        <p>
+            Total Accounts:
+            <strong id="totalAccounts">0</strong>
+        </p>
+
+        <p>
+            Total Users:
+            <strong id="totalUsers">0</strong>
+        </p>
+
+        <p>
+            Total Admins:
+            <strong id="totalAdmins">0</strong>
+        </p>
+
+        <p>
+            Total Investments:
+            <strong id="totalInvestments">0</strong>
+        </p>
+
+    </div>
+
+    <!-- CREATE USER -->
+
+    <div class="card">
+
+        <h3>Create User</h3>
+
+        <input
+            type="text"
+            id="new_name"
+            placeholder="Name">
+
+        <input
+            type="email"
+            id="new_email"
+            placeholder="Email">
+
+        <input
+            type="password"
+            id="new_password"
+            placeholder="Password">
+
+        <select id="new_role">
+
+            <option value="user">
+                User
+            </option>
+
+            <option value="admin">
+                Admin
+            </option>
+
+        </select>
+
+        <button onclick="createUser()">
+            Create User
+        </button>
+
+    </div>
+
+    <!-- USERS -->
+
+    <div class="card">
+
+        <div class="flex-row">
+
+            <h3>Users</h3>
+
+            <button onclick="loadUsers()">
+                Refresh
+            </button>
+
+        </div>
+
+        <ul id="userList"></ul>
+
+    </div>
+
+</div>
+
+<script src="admin.js"></script>
+```
+
+</body>
+
+</html>
